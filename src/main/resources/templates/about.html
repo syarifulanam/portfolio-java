@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>About Me | Anam Dev</title>
+    <link rel="icon" type="image/png" th:href="@{/images/logo-tab.png}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* PROFILE KOTAK */
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        /* Tech Stack Badges */
+        .badge-theme {
+            font-size: 1rem;
+            padding: 0.6em 0.9em;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .badge-theme:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 15px;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg,#667eea,#764ba2);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border: 4px solid #764ba2;
+            border-radius: 50%;
+        }
+        .btn-hire {
+            background: #ffd369;
+            color: #000;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        .btn-hire:hover {
+            background: #e6c157;
+            transform: translateY(-3px);
+        }
+        /* CTA Bottom Section */
+        .cta {
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: #fff;
+        }
+        .btn-contact-white {
+            background: #fff;
+            color: #000;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        .btn-contact-white:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">Anam Dev</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="/projects">Projects</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-md-4 text-center" data-aos="fade-right">
+                <img src="/img/profile.jpeg" alt="Syariful Anam"
+                     class="profile-img mb-3"
+                     style="width: 280px; height: 280px; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
+            </div>
+
+            <div class="col-md-8 text-center text-md-start" data-aos="fade-left">
+                <h1 class="fw-bold mb-3">Hi, I'm <span>Syariful Anam</span></h1>
+                <p class="fs-5 text-muted mb-4">
+                    Backend Developer specializing in Java, Spring Boot, PHP Laravel, REST API, and Quality Assurance.
+                    Passionate about creating scalable and reliable backend systems for web and mobile applications,
+                    while ensuring software quality and solving complex problems efficiently.
+                </p>
+                <a href="https://wa.me/6281398553304" target="_blank"
+                   class="btn btn-lg"
+                   style="background-color: #ffd369; color: #000; font-weight: 600; border: 2px solid #e6c157; transition: 0.3s ease;"
+                   onmouseover="this.style.backgroundColor='#ffc107';"
+                   onmouseout="this.style.backgroundColor='#ffd369';"
+                   onmousedown="this.style.backgroundColor='#e6c157';"
+                   onmouseup="this.style.backgroundColor='#ffc107';">
+                    <i class="bi bi-whatsapp"></i> Hire Me
+                </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-5" data-aos="fade-up">Tech Stack & Skills</h2>
+
+        <div class="row justify-content-center mb-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg">Java & Spring Boot</span>
+            </div>
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg">REST API</span>
+            </div>
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg">MySQL</span>
+            </div>
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg">PHP Laravel</span>
+            </div>
+        </div>
+
+        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg">Git</span>
+            </div>
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg">Test Case & Bug Reporting</span>
+            </div>
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg" style="margin-left:12px; margin-right:12px;">Katalon Studio</span>
+            </div>
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg">Web Testing</span>
+            </div>
+            <div class="col-auto d-flex justify-content-center">
+                <span class="badge badge-theme-lg">Android Testing</span>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .badge-theme-lg {
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.55em 1em;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 3px 3px; /* jarak antar badge default */
+        }
+        .badge-theme-lg:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+    </style>
+</section>
+
+<section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-5" data-aos="fade-up">Experience & Education</h2>
+        <div class="timeline">
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                <h5 class="timeline-title">PHP Developer - Self Employed</h5>
+                <span class="text-muted">Mar 2024 - Now</span>
+                <p>- Membuat landing page company profile GeraiPajak.com.</p>
+                <p>- Personal Project: Web System Zonlot untuk sistem parkiran mobil rumahan dengan Laravel.</p>
+                <p>- Personal Project: Web System Ternak Track untuk mengelola sistem peternakan dengan Laravel.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                <h5 class="timeline-title">Quality Assurance Intern | Jubelio, PT. Guardia Teknologi Indonesia</h5>
+                <span class="text-muted">Nov 2023 - Feb 2024</span>
+                <p>- Membuat test case API (positive & negative).</p>
+                <p>- Melakukan web testing (fungsi & validasi).</p>
+                <p>- Membuat dokumentasi bug & pengujian.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                <h5 class="timeline-title">Java Backend Student | Juara Coding</h5>
+                <span class="text-muted">Aug 2024 - Nov 2024</span>
+                <p>- Java fundamental.</p>
+                <p>- SQL fundamental.</p>
+                <p>- Java backend springboot.</p>
+                <p>- Web java.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                <h5 class="timeline-title">Quality Assurance Student | Binar Academy</h5>
+                <span class="text-muted">Nov 2022 - Mar 2023</span>
+                <p>- Membuat test case API (positive & negative).</p>
+                <p>- Melakukan web testing (fungsi & validasi).</p>
+                <p>- Membuat dokumentasi bug & pengujian.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                <h5 class="timeline-title">Universitas Muhammadiyah Jakarta</h5>
+                <span class="text-muted">2015 - 2019</span>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 60px; /* lebih luas agar lingkaran tidak nempel tulisan */
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30px; /* posisi vertical line lebih ke kiri */
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg,#667eea,#764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 22px; /* lingkaran di tengah garis */
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border: 4px solid #764ba2;
+            border-radius: 50%;
+        }
+
+        /* Rata kiri tulisan */
+        .timeline-item h5.timeline-title,
+        .timeline-item span.text-muted,
+        .timeline-item p {
+            margin-left: 60px; /* sama dengan padding timeline agar tulisan tidak nempel lingkaran */
+        }
+
+        .timeline-item span.text-muted {
+            display: block;
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        .timeline-item p {
+            margin-top: 5px;
+        }
+    </style>
+</section>
+<section class="cta py-5 text-center">
+    <div class="container">
+        <h2 class="fw-bold mb-3" data-aos="fade-up">Let's Work Together</h2>
+        <p class="fs-5 mb-4 text-light" data-aos="fade-up" data-aos-delay="100">
+            If you are looking for a Backend Developer, feel free to contact me.
+        </p>
+        <a href="https://wa.me/6281398553304" target="_blank" class="btn btn-contact-white btn-lg" data-aos="fade-up"
+           data-aos-delay="200">
+            <i class="bi bi-whatsapp"></i> Contact Me
+        </a>
+    </div>
+</section>
+
+<footer class="bg-dark text-white text-center p-4 mt-5">
+    <p class="mb-0">© 2026 Syariful Anam | Backend Developer</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
+</script>
+</body>
+</html>
